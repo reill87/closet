@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-07",
  "description": "한 사람의 옷장 목록. 아우터+상의+하의 조합 추천용 데이터.",
  "fields": {
   "warmth": "0(반팔)~4(패딩). 옷 종류로 추정한 보온 정도",
@@ -1512,6 +1512,62 @@
    "has_hood": false,
    "status": null,
    "image": "https://reill87.github.io/closet/img/b20.jpg"
+  },
+  {
+   "id": "t52",
+   "category": "top",
+   "category_ko": "상의",
+   "type": "셔츠",
+   "name": "유니클로 딥그린 체크 플란넬 셔츠",
+   "color": "그린",
+   "warmth": 1,
+   "office_ok": true,
+   "accent_color": true,
+   "has_hood": false,
+   "status": null,
+   "image": "https://reill87.github.io/closet/img/t52.jpg"
+  },
+  {
+   "id": "t53",
+   "category": "top",
+   "category_ko": "상의",
+   "type": "니트",
+   "name": "다크브라운 하프집업 니트(새상품)",
+   "color": "다크브라운",
+   "warmth": 2,
+   "office_ok": true,
+   "accent_color": false,
+   "has_hood": false,
+   "status": "새상품",
+   "image": "https://reill87.github.io/closet/img/t53.jpg"
+  },
+  {
+   "id": "o35",
+   "category": "outer",
+   "category_ko": "아우터",
+   "type": "패딩",
+   "name": "그레이 유광 후드 숏패딩(새상품)",
+   "color": "그레이",
+   "warmth": 4,
+   "office_ok": true,
+   "accent_color": false,
+   "has_hood": true,
+   "status": "새상품",
+   "image": "https://reill87.github.io/closet/img/o35.jpg"
+  },
+  {
+   "id": "b21",
+   "category": "bottom",
+   "category_ko": "하의",
+   "type": "슬랙스",
+   "name": "베이지 슬랙스(새상품)",
+   "color": "베이지",
+   "warmth": 1,
+   "office_ok": true,
+   "accent_color": false,
+   "has_hood": false,
+   "status": "새상품",
+   "image": "https://reill87.github.io/closet/img/b21.jpg"
   }
  ]
 }
