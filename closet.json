@@ -162,16 +162,12 @@
      "office_ok": 6
     },
     "그레이": {
-     "total": 7,
-     "office_ok": 5
+     "total": 8,
+     "office_ok": 6
     },
     "네이비": {
      "total": 5,
      "office_ok": 5
-    },
-    "카키": {
-     "total": 3,
-     "office_ok": 2
     },
     "베이지": {
      "total": 3,
@@ -180,6 +176,10 @@
     "차콜": {
      "total": 3,
      "office_ok": 2
+    },
+    "카키": {
+     "total": 2,
+     "office_ok": 1
     },
     "그린": {
      "total": 1,
@@ -200,20 +200,20 @@
    },
    "top": {
     "네이비": {
-     "total": 19,
+     "total": 17,
      "office_ok": 12
     },
     "그레이": {
      "total": 8,
      "office_ok": 4
     },
+    "블랙": {
+     "total": 6,
+     "office_ok": 3
+    },
     "화이트": {
      "total": 5,
      "office_ok": 5
-    },
-    "블랙": {
-     "total": 4,
-     "office_ok": 3
     },
     "라이트블루": {
      "total": 4,
@@ -1057,7 +1057,7 @@
    "color": "민트",
    "warmth": 2,
    "office_ok": false,
-   "accent_color": true,
+   "accent_color": false,
    "has_hood": true,
    "pattern": "무지",
    "sub_colors": [],
@@ -1069,8 +1069,8 @@
    "category": "top",
    "category_ko": "상의",
    "type": "후드",
-   "name": "아디다스 오리지널스 네이비 후드",
-   "color": "네이비",
+   "name": "아디다스 오리지널스 블랙 후드",
+   "color": "블랙",
    "warmth": 2,
    "office_ok": false,
    "accent_color": false,
@@ -1235,8 +1235,8 @@
    "category": "top",
    "category_ko": "상의",
    "type": "후드",
-   "name": "타미진스 네이비 후드",
-   "color": "네이비",
+   "name": "타미진스 블랙 후드",
+   "color": "블랙",
    "warmth": 2,
    "office_ok": false,
    "accent_color": false,
@@ -1430,10 +1430,10 @@
    "category_ko": "아우터",
    "type": "자켓",
    "name": "그레이그린 필드자켓",
-   "color": "카키",
+   "color": "그레이",
    "warmth": 2,
    "office_ok": true,
-   "accent_color": true,
+   "accent_color": false,
    "has_hood": false,
    "pattern": "무지",
    "sub_colors": [],
@@ -1995,7 +1995,7 @@
    "category": "bottom",
    "category_ko": "하의",
    "type": "데님",
-   "name": "진청 데님 2벌",
+   "name": "진청 데님",
    "color": "진청",
    "warmth": 1,
    "office_ok": true,
@@ -2027,7 +2027,7 @@
    "category": "bottom",
    "category_ko": "하의",
    "type": "슬랙스",
-   "name": "차콜 슬랙스+진청 데님",
+   "name": "차콜 슬랙스",
    "color": "차콜",
    "warmth": 1,
    "office_ok": true,

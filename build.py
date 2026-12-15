@@ -8,7 +8,7 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 BASE = 'https://reill87.github.io/closet/'
 CAT = {'아우터': ('outer', 'o'), '상의': ('top', 't'), '하의': ('bottom', 'b')}
 SPORTY = ['아디다스', '나이키', '푸마', '널디', '카파', '그래픽', '트랙탑']
-ACCENT = {'카키', '그린', '민트', '버건디', '오렌지', '블루'}
+ACCENT = {'카키', '그린', '버건디', '오렌지', '블루'}   # 민트 후드는 아주 옅어서 포인트색으로 치지 않는다
 
 def office_ok(r):
     sub, name = r['종류'], r['이름']
