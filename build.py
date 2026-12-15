@@ -14,7 +14,7 @@ def office_ok(r):
     sub, name = r['종류'], r['이름']
     casual = sub in ('후드', '집업', '플리스', '바람막이', '맨투맨', '츄리닝') or any(k in name for k in SPORTY) \
         or '연청' in name or '워싱' in name or '반팔' in name
-    return (not casual) or sub == '셔츠'
+    return (not casual) or sub in ('셔츠', '맨투맨')   # 맨투맨은 출근 때도 입는다
 
 items, n = [], {}
 for r in csv.DictReader(open(os.path.join(SRC, '옷장목록.csv'), encoding='utf-8-sig')):

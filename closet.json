@@ -66,7 +66,7 @@
    },
    "top": {
     "total": 52,
-    "office_ok": 37
+    "office_ok": 45
    },
    "bottom": {
     "total": 21,
@@ -123,7 +123,7 @@
     },
     "맨투맨": {
      "total": 8,
-     "office_ok": 0
+     "office_ok": 8
     },
     "니트": {
      "total": 6,
@@ -207,11 +207,11 @@
    "top": {
     "네이비": {
      "total": 17,
-     "office_ok": 12
+     "office_ok": 16
     },
     "그레이": {
      "total": 7,
-     "office_ok": 4
+     "office_ok": 6
     },
     "블랙": {
      "total": 6,
@@ -227,7 +227,7 @@
     },
     "아이보리": {
      "total": 3,
-     "office_ok": 1
+     "office_ok": 2
     },
     "데님블루": {
      "total": 2,
@@ -243,7 +243,7 @@
     },
     "블루": {
      "total": 1,
-     "office_ok": 0
+     "office_ok": 1
     },
     "민트": {
      "total": 1,
@@ -331,7 +331,7 @@
     },
     "2": {
      "total": 18,
-     "office_ok": 5
+     "office_ok": 13
     },
     "0": {
      "total": 2,
@@ -371,7 +371,7 @@
    "top": {
     "무지": {
      "total": 32,
-     "office_ok": 23
+     "office_ok": 26
     },
     "체크": {
      "total": 9,
@@ -379,15 +379,15 @@
     },
     "그래픽": {
      "total": 4,
-     "office_ok": 0
+     "office_ok": 3
     },
     "스트라이프": {
      "total": 4,
-     "office_ok": 3
+     "office_ok": 4
     },
     "블록": {
      "total": 3,
-     "office_ok": 2
+     "office_ok": 3
     }
    },
    "bottom": {
@@ -404,7 +404,7 @@
     "daytime_high_c": 2,
     "office": {
      "outer": 4,
-     "top": 5,
+     "top": 13,
      "bottom": 7
     },
     "any": {
@@ -419,7 +419,7 @@
     "daytime_high_c": 8,
     "office": {
      "outer": 8,
-     "top": 5,
+     "top": 13,
      "bottom": 7
     },
     "any": {
@@ -434,7 +434,7 @@
     "daytime_high_c": 12,
     "office": {
      "outer": 15,
-     "top": 5,
+     "top": 13,
      "bottom": 7
     },
     "any": {
@@ -449,7 +449,7 @@
     "daytime_high_c": 17,
     "office": {
      "outer": 12,
-     "top": 37,
+     "top": 45,
      "bottom": 7
     },
     "any": {
@@ -491,11 +491,8 @@
   ],
   "thin_spots": [
    "한파(아침 -5도·낮 2도) 출근용 아우터 4벌",
-   "한파(아침 -5도·낮 2도) 출근용 상의 5벌",
    "한파(아침 -5도·낮 2도) 출근용 하의 7벌",
-   "겨울(아침 0도·낮 8도) 출근용 상의 5벌",
    "겨울(아침 0도·낮 8도) 출근용 하의 7벌",
-   "초겨울(아침 5도·낮 12도) 출근용 상의 5벌",
    "초겨울(아침 5도·낮 12도) 출근용 하의 7벌",
    "환절기(아침 10도·낮 17도) 출근용 하의 7벌",
    "봄가을(아침 15도·낮 22도) 출근용 아우터 1벌",
@@ -584,7 +581,7 @@
    "name": "네이비 그래픽 맨투맨",
    "color": "네이비",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "그래픽",
@@ -602,7 +599,7 @@
    "name": "네이비 맨투맨",
    "color": "네이비",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "무지",
@@ -771,7 +768,7 @@
    "name": "네이비화이트 블록 스트라이프 맨투맨",
    "color": "네이비",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "스트라이프",
@@ -809,7 +806,7 @@
    "name": "뉴발란스 아이보리 맨투맨",
    "color": "아이보리",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "그래픽",
@@ -827,7 +824,7 @@
    "name": "디스커스 네이비 맨투맨",
    "color": "네이비",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "무지",
@@ -1011,7 +1008,7 @@
    "name": "블루 맨투맨",
    "color": "블루",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": true,
    "has_hood": false,
    "pattern": "무지",
@@ -1108,7 +1105,7 @@
    "name": "아디다스 그레이블랙 블록 맨투맨",
    "color": "그레이",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "블록",
@@ -1296,7 +1293,7 @@
    "name": "카파 그레이 1967 맨투맨",
    "color": "그레이",
    "warmth": 2,
-   "office_ok": false,
+   "office_ok": true,
    "accent_color": false,
    "has_hood": false,
    "pattern": "그래픽",
