@@ -18,9 +18,13 @@
 | `items[].warmth` | 0(반팔)~4(패딩), 옷 종류로 추정 |
 | `items[].office_ok` | 출근(오피스 캐주얼) 가능 여부 |
 | `items[].image` | 사진 URL (위치정보 제거됨) |
-| `recommend_hints` | 기온별 보온 기준과 피할 조합 |
+| `recommend_hints` | 기온별 보온 기준, 피할 조합, 반복 금지 기간(`repeat_window_days`), 겹쳐 입기 규칙(`layering`) |
+| `summary` | 종류·색·보온별 벌수와 날씨별 후보 수. 쇼핑 조언 때 직접 세지 말고 이 값을 쓴다 |
+| `summary.thin_spots` | 후보가 7벌 이하인 날씨·종류. 새로 사면 도움이 되는 곳 |
 
 추천 예: 그날 아침 최저/낮 최고 기온을 구한 뒤 `recommend_hints` 기준으로 아우터 1 + 상의 1 + 하의 1 을 고르고, 옷 `name` 과 `image` 를 함께 보낸다.
+
+쇼핑 조언 예: 사려는 옷의 종류·색·보온을 정한 뒤 `summary.by_type`, `summary.by_color` 로 이미 가진 비슷한 옷을 확인하고, `summary.thin_spots` 에 해당하는지 본다.
 
 ## 갱신
 

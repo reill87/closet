@@ -139,10 +139,16 @@ function outerRange(lo) {
 function topWarm(hi) { return hi <= 12 ? [2] : hi <= 19 ? [1, 2] : [1]; }
 const NEUTRAL = new Set(['네이비','그레이','블랙','화이트','아이보리','차콜','베이지','진청','중청','연청','데님블루','라이트블루']);
 
-function recentIds(days) {
-  const cut = Date.now() - days * 864e5;
-  return new Set(worn.filter(w => new Date(w.date).getTime() >= cut).flatMap(w => w.ids));
+const REPEAT_DAYS = { '상의': 7, '하의': 3 };   // 같은 옷을 다시 추천하지 않는 기간. 아우터·조끼는 제한 없음
+function recentIds() {
+  const s = new Set();
+  worn.forEach(w => {
+    const age = (Date.now() - new Date(w.date).getTime()) / 864e5;
+    w.ids.forEach(id => { const d = byId[id] && REPEAT_DAYS[byId[id].cat]; if (d && age < d + 1) s.add(id); });
+  });
+  return s;
 }
+const PATTERNED = /체크|깅엄|스트라이프|윈도우페인|타탄|플란넬|데님|샴브레이|워크/;   // 니트 안에 받치기엔 어수선한 셔츠
 function score(o, t, b, recent) {
   let s = Math.random() * 3;
   if (o && o.color !== t.color) s += 2;
@@ -165,7 +171,7 @@ function recommend() {
   if (hi <= 12 && mode === 'office') tops = tops.concat(ITEMS.filter(i => i.cat === '상의' && i.warm === 1 && ok(i))); // 출근용 두꺼운 상의가 적어 셔츠도 허용(조끼 받쳐 입기)
   const bottoms = ITEMS.filter(i => i.cat === '하의' && ok(i));
   if (!outers.length) outers = [null];
-  const recent = recentIds(3), cands = [];
+  const recent = recentIds(), cands = [];
   for (let n = 0; n < 600; n++) {
     const o = outers[Math.floor(Math.random() * outers.length)], t = tops[Math.floor(Math.random() * tops.length)], b = bottoms[Math.floor(Math.random() * bottoms.length)];
     if (!t || !b) break;
@@ -186,6 +192,17 @@ function recommend() {
       c.v = vests[Math.floor(Math.random() * vests.length)];
     }
   });
+  // 추운 날 출근: 니트 안에 무지 셔츠를 받쳐 입도록 제안(셔츠도 골고루 입게)
+  const layerUsed = new Set();
+  out.forEach(c => {
+    if (mode !== 'office' || hi > 12 || c.t.sub !== '니트' || /터틀넥/.test(c.t.name)) return;
+    let pool = ITEMS.filter(i => i.sub === '셔츠' && i.office && !PATTERNED.test(i.name) && i.color !== c.t.color && !layerUsed.has(i.id));
+    const fresh = pool.filter(i => !recent.has(i.id));
+    if (fresh.length) pool = fresh;
+    if (!pool.length) return;
+    c.l = pool[Math.floor(Math.random() * pool.length)];
+    layerUsed.add(c.l.id);
+  });
   const ow = or ? (or[0] === or[1] ? `보온 ${or[0]}` : `보온 ${or[0]}~${or[1]}`) + ' 아우터' : '아우터 없이';
   $('#why').textContent = `아침 ${lo}° → ${ow} · 낮 ${hi}° → ${tw.includes(2) ? (tw.includes(1) ? '셔츠~니트' : '니트·맨투맨·후드급') : '셔츠·얇은 긴팔'} 상의 · ${mode === 'office' ? '출근용 옷' : '전체 옷'}에서 골랐어요.`;
   store.set('temps', { lo, hi });
@@ -197,18 +214,19 @@ function slot(i, label) {
   return `<div class="slot"><div class="ph">${i ? `<img loading="lazy" src="${i.img}" alt="${i.name}">` : (label || '없음')}</div>
     ${i ? `<div class="nm">${i.name}</div>` : ''}</div>`;
 }
-function trio(o, t, b, v) {
-  return `<div class="trio${v ? ' four' : ''}">${slot(o, '아우터 없이')}${v ? slot(v) : ''}${slot(t)}${slot(b)}</div>`;
+function trio(o, t, b, v, l) {
+  return `<div class="trio${v || l ? ' four' : ''}">${slot(o, '아우터 없이')}${v ? slot(v) : ''}${slot(t)}${l ? slot(l) : ''}${slot(b)}</div>`;
 }
 function renderRecs(list) {
-  $('#recs').innerHTML = list.length ? list.map((c, n) => `<div class="combo">${trio(c.o, c.t, c.b, c.v)}
+  $('#recs').innerHTML = list.length ? list.map((c, n) => `<div class="combo">${trio(c.o, c.t, c.b, c.v, c.l)}
     ${c.v ? `<p class="why" style="margin-top:6px">셔츠라 ${c.v.name}를 안에 받쳐 입는 걸 추천해요.</p>` : ''}
+    ${c.l ? `<p class="why" style="margin-top:6px">니트 안에 받쳐 입을 셔츠: ${c.l.name}</p>` : ''}
     <div class="actions"><button class="btn small" data-wear="${n}">오늘 이걸로</button><button class="btn small ghost" data-save="${n}">★ 저장</button></div></div>`).join('')
     : '<p class="empty">조건에 맞는 조합이 없어요. 기온이나 상황을 바꿔 보세요.</p>';
   $('#recs').onclick = e => {
     const w = e.target.dataset.wear, s = e.target.dataset.save, c = list[w ?? s];
     if (!c) return;
-    const ids = [c.o, c.v, c.t, c.b].filter(Boolean).map(i => i.id);
+    const ids = [c.o, c.v, c.t, c.l, c.b].filter(Boolean).map(i => i.id);
     w != null ? wear(ids) : save(ids);
   };
 }
