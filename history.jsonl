@@ -1,0 +1,21 @@
+{"date": "2026-11-25", "low": -4, "high": 6, "mode": "office", "recommended": [["o07", "t17", "b03"]], "worn": null, "note": ""}
+{"date": "2026-11-26", "low": 4, "high": 14, "mode": "office", "recommended": [["o17", "t13", "b04"]], "worn": ["o20", "t14", "b04"], "note": "t13은 목폴라가 답답하고 t30은 어깨가 솟아서 넘김"}
+{"date": "2026-11-27", "low": 7, "high": 16, "mode": "office", "recommended": [["o33", "t02", "b07"]], "worn": null, "note": ""}
+{"date": "2026-11-28", "low": 2, "high": 10, "mode": "casual", "recommended": [["o32", "t44", "b05"]], "worn": null, "note": ""}
+{"date": "2026-11-29", "low": -2, "high": 7, "mode": "casual", "recommended": [["o04", "t15", "b11"]], "worn": null, "note": ""}
+{"date": "2026-11-30", "low": 4, "high": 15, "mode": "office", "recommended": [["o18", "t25", "b04"]], "worn": null, "note": ""}
+{"date": "2026-12-01", "low": 3, "high": 12, "mode": "office", "recommended": [["o16", "t18", "b18"]], "worn": null, "note": ""}
+{"date": "2026-12-02", "low": 2, "high": 14, "mode": "office", "recommended": [["o13", "t02", "b03"]], "worn": null, "note": "t02는 반팔이라 제외. t17·t25는 자주 입는다고 해서 t33·t28을 대신 안내"}
+{"date": "2026-12-03", "low": 4, "high": 11, "mode": "office", "recommended": [["o06", "t06", "b02"]], "worn": null, "note": ""}
+{"date": "2026-12-04", "low": 1, "high": 10, "mode": "office", "recommended": [["o29", "t33", "b08"]], "worn": null, "note": ""}
+{"date": "2026-12-05", "low": 4, "high": 10, "mode": "casual", "recommended": [["o17", "t26", "b16"]], "worn": null, "note": ""}
+{"date": "2026-12-06", "low": 10, "high": 12, "mode": "casual", "recommended": [["o18", "t14", "b03"]], "worn": ["o35"], "note": "아우터만 확인됨"}
+{"date": "2026-12-07", "low": 9, "high": 12, "mode": "office", "recommended": [["o12", "t25", "b04"]], "worn": null, "note": ""}
+{"date": "2026-12-08", "low": 7, "high": 8, "mode": "office", "recommended": [["o06", "t53", "b07"]], "worn": null, "note": ""}
+{"date": "2026-12-09", "low": 4, "high": 7, "mode": "office", "recommended": [["o35", "t17", "b05"]], "worn": null, "note": ""}
+{"date": "2026-12-10", "low": 3, "high": 6, "mode": "office", "recommended": [["o24", "o11", "t21", "b09"]], "worn": null, "note": ""}
+{"date": "2026-12-11", "low": 3, "high": 7, "mode": "casual", "recommended": [["o32", "t44", "b11"]], "worn": null, "note": "t44 제외 후 t04·t43 안내"}
+{"date": "2026-12-12", "low": -1, "high": 5, "mode": "casual", "recommended": [["o04", "t34", "b10"]], "worn": null, "note": ""}
+{"date": "2026-12-13", "low": 2, "high": 7, "mode": "casual", "recommended": [["o29", "t33", "b16"]], "worn": null, "note": ""}
+{"date": "2026-12-14", "low": 3, "high": 7, "mode": "office", "recommended": [["o18", "t14", "b04"]], "worn": null, "note": ""}
+{"date": "2026-12-15", "low": 3, "high": 8, "mode": "office", "recommended": [["o13", "t25", "b03"]], "worn": null, "note": ""}

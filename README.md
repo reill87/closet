@@ -21,6 +21,8 @@
 | `items[].office_ok` | 출근(오피스 캐주얼) 가능 여부 |
 | `items[].image` | 사진 URL (위치정보 제거됨) |
 | `recommend_hints` | 기온별 보온 기준, 피할 조합, 반복 금지 기간(`repeat_window_days`), 겹쳐 입기 규칙(`layering`) |
+| `items[].preference`, `items[].note` | 선호도(1 불편 ~ 3 좋아함)와 착용감 메모 |
+| `history.jsonl` | 날짜별 추천과 실제 착용 기록. 한 줄에 하루(JSON Lines). 새 기록은 맨 아래에 한 줄 추가 |
 | `summary` | 종류·색·보온별 벌수와 날씨별 후보 수. 쇼핑 조언 때 직접 세지 말고 이 값을 쓴다 |
 | `summary.thin_spots` | 후보가 7벌 이하인 날씨·종류. 새로 사면 도움이 되는 곳 |
 

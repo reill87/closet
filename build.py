@@ -23,6 +23,10 @@ for r in csv.DictReader(open(os.path.join(SRC, '옷장목록.csv'), encoding='ut
     cat, pre = CAT[r['구분']]
     n[pre] = n.get(pre, 0) + 1
     iid = f'{pre}{n[pre]:02d}'
+    if r['상태'] == '제외':         # 번호는 차지하되 공개하지 않는다(기존 id 유지)
+        for f in (os.path.join(OUT, 'img', iid + '.jpg'),):
+            if os.path.exists(f): os.remove(f)
+        continue
     im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, r['사진파일']))).convert('RGB')
     im.thumbnail((600, 600))
     im.save(os.path.join(OUT, 'img', iid + '.jpg'), 'JPEG', quality=72)   # exif 미포함 = GPS 제거
@@ -32,6 +36,7 @@ for r in csv.DictReader(open(os.path.join(SRC, '옷장목록.csv'), encoding='ut
         'warmth': int(r['보온(0~4)'] or 1), 'office_ok': office_ok(r),
         'accent_color': r['메인색'] in ACCENT, 'has_hood': '후드' in r['이름'],
         'pattern': r.get('무늬') or '무지', 'sub_colors': [c for c in (r.get('보조색') or '').split('·') if c],
+        'preference': int(r.get('선호(1~3)') or 2), 'note': r.get('메모') or None,
         'status': r['상태'] or None, 'image': BASE + 'img/' + iid + '.jpg',
     })
 
@@ -85,6 +90,8 @@ doc = {
         'accent_color': '네이비·그레이·블랙 등 무채색이 아닌 포인트 색인지',
         'pattern': '무지 / 체크 / 스트라이프 / 블록(배색) / 그래픽(로고·프린트). 사진을 보고 적은 값',
         'sub_colors': '메인 색 외에 눈에 띄는 색. 없으면 빈 배열',
+        'preference': '1(불편해서 덜 입음) / 2(보통) / 3(좋아함). 1 은 다른 후보가 있으면 피한다',
+        'note': '착용감 등 본인이 남긴 메모',
     },
     'recommend_hints': {
         'outer_by_morning_low_c': {'<=-3': [4], '-2~3': [3, 4], '4~8': [2, 3], '9~13': [1, 2], '14~18': [1], '>=19': '아우터 없음'},
@@ -96,6 +103,7 @@ doc = {
                     '니트와 다른 색으로 고르고 pattern 이 무지인 셔츠만 쓴다(플란넬·데님·샴브레이·워크셔츠 제외). 받친 셔츠도 상의 반복 기간(7일)에 포함한다. '
                     '후보가 모자라면 같은 니트를 반복하지 말고 이 조합으로 넓힌다.',
     },
+    'history': {'url': BASE + 'history.jsonl', 'format': '한 줄에 하루. date, low, high, mode(office/casual), recommended(조합 배열), worn(실제 입은 옷 id 배열 또는 null), note'},
     'summary': summary(items),
     'items': items,
 }
@@ -104,7 +112,7 @@ json.dump(doc, open(os.path.join(OUT, 'closet.json'), 'w', encoding='utf-8'), en
 # 보드 페이지: 템플릿 재사용, 사진 경로만 공개용으로
 board = [{'id': i['id'], 'cat': i['category_ko'], 'sub': i['type'], 'color': i['color'], 'warm': i['warmth'],
           'name': i['name'], 'img': 'img/' + i['id'] + '.jpg', 'office': i['office_ok'],
-          'accent': i['accent_color'], 'hood': i['has_hood'], 'pat': i['pattern']} for i in items]
+          'accent': i['accent_color'], 'hood': i['has_hood'], 'pat': i['pattern'], 'pref': i['preference']} for i in items]
 html = open(os.path.join(SRC, '_보드템플릿.html'), encoding='utf-8').read()
 html = html.replace('/*__ITEMS__*/[]', json.dumps(board, ensure_ascii=False))
 html = html.replace('<h1>내 옷장 보드</h1>', '<h1>내 옷장 보드</h1>\n  <p class="sub">데이터: <a href="closet.json" style="color:inherit">closet.json</a></p>')
