@@ -15,6 +15,8 @@
 | `items[].category` | `outer` / `top` / `bottom` |
 | `items[].type` | 패딩·코트·자켓·니트·셔츠·데님·슬랙스 등 |
 | `items[].color` | 메인 색 |
+| `items[].pattern` | 무지·체크·스트라이프·블록·그래픽 |
+| `items[].sub_colors` | 메인 색 외에 눈에 띄는 색 |
 | `items[].warmth` | 0(반팔)~4(패딩), 옷 종류로 추정 |
 | `items[].office_ok` | 출근(오피스 캐주얼) 가능 여부 |
 | `items[].image` | 사진 URL (위치정보 제거됨) |

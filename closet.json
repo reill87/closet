@@ -4,7 +4,9 @@
  "fields": {
   "warmth": "0(반팔)~4(패딩). 옷 종류로 추정한 보온 정도",
   "office_ok": "출근(오피스 캐주얼)에 입을 수 있는지",
-  "accent_color": "네이비·그레이·블랙 등 무채색이 아닌 포인트 색인지"
+  "accent_color": "네이비·그레이·블랙 등 무채색이 아닌 포인트 색인지",
+  "pattern": "무지 / 체크 / 스트라이프 / 블록(배색) / 그래픽(로고·프린트). 사진을 보고 적은 값",
+  "sub_colors": "메인 색 외에 눈에 띄는 색. 없으면 빈 배열"
  },
  "recommend_hints": {
   "outer_by_morning_low_c": {
@@ -38,7 +40,8 @@
    "상의·하의 같은 색",
    "후드 상의 + 후드 아우터",
    "셋 다 같은 색",
-   "츄리닝(type=츄리닝) + 코트·블레이저"
+   "츄리닝(type=츄리닝) + 코트·블레이저",
+   "무늬 있는 아우터 + 무늬 있는 상의(pattern 이 둘 다 무지가 아님)"
   ],
   "note": "셔츠 + 얇은 아우터로 아침 6도 이하면 경량 조끼(type=조끼)를 받쳐 입기",
   "repeat_window_days": {
@@ -46,10 +49,10 @@
    "bottom": 3,
    "outer": "제한 없음(같은 아우터를 연달아 입어도 됨)"
   },
-  "layering": "낮 최고 12도 이하 출근일에 니트(터틀넥 제외)를 고르면 안에 받쳐 입을 무지 셔츠를 함께 제안한다. 니트와 다른 색으로 고르고 체크·스트라이프·플란넬·데님 셔츠는 제외한다. 받친 셔츠도 상의 반복 기간(7일)에 포함한다. 후보가 모자라면 같은 니트를 반복하지 말고 이 조합으로 넓힌다."
+  "layering": "낮 최고 12도 이하 출근일에 니트(터틀넥 제외)를 고르면 안에 받쳐 입을 무지 셔츠를 함께 제안한다. 니트와 다른 색으로 고르고 pattern 이 무지인 셔츠만 쓴다(플란넬·데님·샴브레이·워크셔츠 제외). 받친 셔츠도 상의 반복 기간(7일)에 포함한다. 후보가 모자라면 같은 니트를 반복하지 말고 이 조합으로 넓힌다."
  },
  "summary": {
-  "note": "items 를 센 값. 한 줄에 여러 벌이 묶인 항목(이름에 \"2벌\", \"+\")은 한 벌로 센다.",
+  "note": "items 를 센 값. 한 줄에 여러 벌이 묶인 항목(이름에 \"2벌\", \"+\", \"(+\")은 한 벌로 센다.",
   "counts": {
    "outer": {
     "total": 35,
@@ -197,8 +200,8 @@
    },
    "top": {
     "네이비": {
-     "total": 18,
-     "office_ok": 11
+     "total": 19,
+     "office_ok": 12
     },
     "그레이": {
      "total": 8,
@@ -208,33 +211,33 @@
      "total": 5,
      "office_ok": 5
     },
-    "라이트블루": {
-     "total": 4,
-     "office_ok": 4
-    },
     "블랙": {
      "total": 4,
      "office_ok": 3
+    },
+    "라이트블루": {
+     "total": 4,
+     "office_ok": 4
     },
     "아이보리": {
      "total": 3,
      "office_ok": 2
     },
-    "블루": {
-     "total": 3,
+    "데님블루": {
+     "total": 2,
      "office_ok": 2
     },
     "버건디": {
      "total": 1,
      "office_ok": 1
     },
-    "데님블루": {
-     "total": 1,
-     "office_ok": 1
-    },
     "베이지": {
      "total": 1,
      "office_ok": 1
+    },
+    "블루": {
+     "total": 1,
+     "office_ok": 0
     },
     "민트": {
      "total": 1,
@@ -337,6 +340,54 @@
     "2": {
      "total": 3,
      "office_ok": 0
+    }
+   }
+  },
+  "by_pattern": {
+   "outer": {
+    "무지": {
+     "total": 31,
+     "office_ok": 23
+    },
+    "블록": {
+     "total": 2,
+     "office_ok": 0
+    },
+    "그래픽": {
+     "total": 1,
+     "office_ok": 0
+    },
+    "체크": {
+     "total": 1,
+     "office_ok": 0
+    }
+   },
+   "top": {
+    "무지": {
+     "total": 33,
+     "office_ok": 24
+    },
+    "체크": {
+     "total": 9,
+     "office_ok": 9
+    },
+    "그래픽": {
+     "total": 4,
+     "office_ok": 0
+    },
+    "스트라이프": {
+     "total": 4,
+     "office_ok": 3
+    },
+    "블록": {
+     "total": 3,
+     "office_ok": 2
+    }
+   },
+   "bottom": {
+    "무지": {
+     "total": 21,
+     "office_ok": 7
     }
    }
   },
@@ -458,6 +509,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t01.jpg"
   },
@@ -472,6 +525,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t02.jpg"
   },
@@ -486,6 +541,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t03.jpg"
   },
@@ -500,6 +557,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "그래픽",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t04.jpg"
   },
@@ -514,6 +573,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "그래픽",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t05.jpg"
   },
@@ -528,6 +589,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t06.jpg"
   },
@@ -542,6 +605,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t07.jpg"
   },
@@ -556,6 +621,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t08.jpg"
   },
@@ -570,6 +637,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t09.jpg"
   },
@@ -584,6 +653,10 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t10.jpg"
   },
@@ -598,6 +671,10 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t11.jpg"
   },
@@ -612,6 +689,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t12.jpg"
   },
@@ -626,6 +705,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t13.jpg"
   },
@@ -640,6 +721,11 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "블록",
+   "sub_colors": [
+    "블루",
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t14.jpg"
   },
@@ -654,6 +740,10 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "스트라이프",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t15.jpg"
   },
@@ -663,11 +753,13 @@
    "category_ko": "상의",
    "type": "셔츠",
    "name": "논스탁 샴브레이 셔츠",
-   "color": "라이트블루",
+   "color": "데님블루",
    "warmth": 1,
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t16.jpg"
   },
@@ -682,6 +774,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "그래픽",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t17.jpg"
   },
@@ -696,6 +790,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t18.jpg"
   },
@@ -710,6 +806,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t19.jpg"
   },
@@ -724,6 +822,10 @@
    "office_ok": true,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t20.jpg"
   },
@@ -738,6 +840,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t21.jpg"
   },
@@ -752,6 +856,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t22.jpg"
   },
@@ -766,6 +872,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t23.jpg"
   },
@@ -780,6 +888,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t24.jpg"
   },
@@ -794,6 +904,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t25.jpg"
   },
@@ -808,6 +920,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t26.jpg"
   },
@@ -822,6 +936,10 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "그레이"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t27.jpg"
   },
@@ -836,6 +954,8 @@
    "office_ok": false,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t28.jpg"
   },
@@ -845,11 +965,15 @@
    "category_ko": "상의",
    "type": "셔츠",
    "name": "블루 스트라이프 버튼다운 셔츠",
-   "color": "블루",
+   "color": "라이트블루",
    "warmth": 1,
    "office_ok": true,
-   "accent_color": true,
+   "accent_color": false,
    "has_hood": false,
+   "pattern": "스트라이프",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t29.jpg"
   },
@@ -864,6 +988,11 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "블록",
+   "sub_colors": [
+    "아이보리",
+    "블랙"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t30.jpg"
   },
@@ -878,6 +1007,10 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "스트라이프",
+   "sub_colors": [
+    "그레이"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t31.jpg"
   },
@@ -892,6 +1025,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t32.jpg"
   },
@@ -906,6 +1041,10 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "블록",
+   "sub_colors": [
+    "블랙"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t33.jpg"
   },
@@ -920,6 +1059,8 @@
    "office_ok": false,
    "accent_color": true,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t34.jpg"
   },
@@ -934,6 +1075,10 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t35.jpg"
   },
@@ -948,6 +1093,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": "새상품",
    "image": "https://reill87.github.io/closet/img/t36.jpg"
   },
@@ -962,6 +1109,10 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "스트라이프",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t37.jpg"
   },
@@ -976,6 +1127,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t38.jpg"
   },
@@ -990,6 +1143,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t39.jpg"
   },
@@ -999,11 +1154,15 @@
    "category_ko": "상의",
    "type": "셔츠",
    "name": "지오다노 블루 체크 플란넬",
-   "color": "블루",
+   "color": "네이비",
    "warmth": 1,
    "office_ok": true,
-   "accent_color": true,
+   "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "화이트"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t40.jpg"
   },
@@ -1018,6 +1177,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": "새상품",
    "image": "https://reill87.github.io/closet/img/t41.jpg"
   },
@@ -1032,6 +1193,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t42.jpg"
   },
@@ -1046,6 +1209,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "그래픽",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t43.jpg"
   },
@@ -1060,6 +1225,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t44.jpg"
   },
@@ -1074,6 +1241,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t45.jpg"
   },
@@ -1082,12 +1251,14 @@
    "category": "top",
    "category_ko": "상의",
    "type": "셔츠",
-   "name": "탑텐 라이트블루 밴드카라 옥스포드 95(+화이트 체크셔츠)",
+   "name": "탑텐 라이트블루 밴드카라 옥스포드 95",
    "color": "라이트블루",
    "warmth": 1,
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t46.jpg"
   },
@@ -1102,6 +1273,8 @@
    "office_ok": true,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t47.jpg"
   },
@@ -1116,6 +1289,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t48.jpg"
   },
@@ -1130,6 +1305,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t49.jpg"
   },
@@ -1144,6 +1321,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t50.jpg"
   },
@@ -1158,6 +1337,10 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "그레이"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t51.jpg"
   },
@@ -1172,6 +1355,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o01.jpg"
   },
@@ -1186,6 +1371,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "그래픽",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o02.jpg"
   },
@@ -1200,6 +1387,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o03.jpg"
   },
@@ -1214,6 +1403,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o04.jpg"
   },
@@ -1228,6 +1419,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o05.jpg"
   },
@@ -1242,6 +1435,8 @@
    "office_ok": true,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o06.jpg"
   },
@@ -1256,6 +1451,8 @@
    "office_ok": true,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o07.jpg"
   },
@@ -1270,6 +1467,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o08.jpg"
   },
@@ -1284,6 +1483,10 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "블록",
+   "sub_colors": [
+    "아이보리"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o09.jpg"
   },
@@ -1298,6 +1501,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o10.jpg"
   },
@@ -1312,6 +1517,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o11.jpg"
   },
@@ -1326,6 +1533,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o12.jpg"
   },
@@ -1340,6 +1549,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o13.jpg"
   },
@@ -1354,6 +1565,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o14.jpg"
   },
@@ -1368,6 +1581,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o15.jpg"
   },
@@ -1382,6 +1597,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o16.jpg"
   },
@@ -1396,6 +1613,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o17.jpg"
   },
@@ -1410,6 +1629,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o18.jpg"
   },
@@ -1424,6 +1645,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o19.jpg"
   },
@@ -1438,6 +1661,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o20.jpg"
   },
@@ -1452,6 +1677,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o21.jpg"
   },
@@ -1466,6 +1693,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o22.jpg"
   },
@@ -1480,6 +1709,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o23.jpg"
   },
@@ -1488,12 +1719,14 @@
    "category": "outer",
    "category_ko": "아우터",
    "type": "코트",
-   "name": "블랙 울코트(+네이비 코트)",
+   "name": "블랙 울코트",
    "color": "블랙",
    "warmth": 3,
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o24.jpg"
   },
@@ -1508,6 +1741,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o25.jpg"
   },
@@ -1522,6 +1757,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o26.jpg"
   },
@@ -1536,6 +1773,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o27.jpg"
   },
@@ -1550,6 +1789,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o28.jpg"
   },
@@ -1564,6 +1805,8 @@
    "office_ok": false,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o29.jpg"
   },
@@ -1578,6 +1821,10 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "그레이"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o30.jpg"
   },
@@ -1592,6 +1839,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o31.jpg"
   },
@@ -1606,6 +1855,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o32.jpg"
   },
@@ -1620,6 +1871,8 @@
    "office_ok": true,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o33.jpg"
   },
@@ -1634,6 +1887,10 @@
    "office_ok": false,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "블록",
+   "sub_colors": [
+    "블랙"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o34.jpg"
   },
@@ -1648,6 +1905,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b01.jpg"
   },
@@ -1662,6 +1921,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b02.jpg"
   },
@@ -1676,6 +1937,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b03.jpg"
   },
@@ -1690,6 +1953,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b04.jpg"
   },
@@ -1704,6 +1969,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b05.jpg"
   },
@@ -1718,6 +1985,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b06.jpg"
   },
@@ -1732,6 +2001,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b07.jpg"
   },
@@ -1746,6 +2017,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b08.jpg"
   },
@@ -1760,6 +2033,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b09.jpg"
   },
@@ -1774,6 +2049,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b10.jpg"
   },
@@ -1788,6 +2065,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b11.jpg"
   },
@@ -1802,6 +2081,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b12.jpg"
   },
@@ -1816,6 +2097,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b13.jpg"
   },
@@ -1830,6 +2113,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b14.jpg"
   },
@@ -1844,6 +2129,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b15.jpg"
   },
@@ -1858,6 +2145,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b16.jpg"
   },
@@ -1872,6 +2161,10 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [
+    "아이보리"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b17.jpg"
   },
@@ -1886,6 +2179,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b18.jpg"
   },
@@ -1900,6 +2195,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b19.jpg"
   },
@@ -1914,6 +2211,8 @@
    "office_ok": false,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/b20.jpg"
   },
@@ -1928,6 +2227,10 @@
    "office_ok": true,
    "accent_color": true,
    "has_hood": false,
+   "pattern": "체크",
+   "sub_colors": [
+    "아이보리"
+   ],
    "status": null,
    "image": "https://reill87.github.io/closet/img/t52.jpg"
   },
@@ -1942,6 +2245,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": "새상품",
    "image": "https://reill87.github.io/closet/img/t53.jpg"
   },
@@ -1956,6 +2261,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": true,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": null,
    "image": "https://reill87.github.io/closet/img/o35.jpg"
   },
@@ -1970,6 +2277,8 @@
    "office_ok": true,
    "accent_color": false,
    "has_hood": false,
+   "pattern": "무지",
+   "sub_colors": [],
    "status": "새상품",
    "image": "https://reill87.github.io/closet/img/b21.jpg"
   }

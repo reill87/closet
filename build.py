@@ -31,6 +31,7 @@ for r in csv.DictReader(open(os.path.join(SRC, '옷장목록.csv'), encoding='ut
         'name': re.sub(r'\(상의 더미\)', '', r['이름']).strip(), 'color': r['메인색'],
         'warmth': int(r['보온(0~4)'] or 1), 'office_ok': office_ok(r),
         'accent_color': r['메인색'] in ACCENT, 'has_hood': '후드' in r['이름'],
+        'pattern': r.get('무늬') or '무지', 'sub_colors': [c for c in (r.get('보조색') or '').split('·') if c],
         'status': r['상태'] or None, 'image': BASE + 'img/' + iid + '.jpg',
     })
 
@@ -67,10 +68,10 @@ def summary(items):
     thin = [f"{w['label']}(아침 {w['morning_low_c']}도·낮 {w['daytime_high_c']}도) 출근용 {ko[c]} {w['office'][c]}벌"
             for w in weather for c in cats if 0 < w['office'][c] <= 7]
     return {
-        'note': 'items 를 센 값. 한 줄에 여러 벌이 묶인 항목(이름에 "2벌", "+")은 한 벌로 센다.',
+        'note': 'items 를 센 값. 한 줄에 여러 벌이 묶인 항목(이름에 "2벌", "+", "(+")은 한 벌로 센다.',
         'counts': {c: {'total': sum(1 for i in items if i['category'] == c),
                        'office_ok': sum(1 for i in items if i['category'] == c and i['office_ok'])} for c in cats},
-        'by_type': tally('type'), 'by_color': tally('color'), 'by_warmth': tally('warmth'),
+        'by_type': tally('type'), 'by_color': tally('color'), 'by_warmth': tally('warmth'), 'by_pattern': tally('pattern'),
         'candidates_by_weather': weather,
         'thin_spots': thin,
     }
@@ -82,15 +83,17 @@ doc = {
         'warmth': '0(반팔)~4(패딩). 옷 종류로 추정한 보온 정도',
         'office_ok': '출근(오피스 캐주얼)에 입을 수 있는지',
         'accent_color': '네이비·그레이·블랙 등 무채색이 아닌 포인트 색인지',
+        'pattern': '무지 / 체크 / 스트라이프 / 블록(배색) / 그래픽(로고·프린트). 사진을 보고 적은 값',
+        'sub_colors': '메인 색 외에 눈에 띄는 색. 없으면 빈 배열',
     },
     'recommend_hints': {
         'outer_by_morning_low_c': {'<=-3': [4], '-2~3': [3, 4], '4~8': [2, 3], '9~13': [1, 2], '14~18': [1], '>=19': '아우터 없음'},
         'top_by_daytime_high_c': {'<=12': '보온 2(니트·맨투맨·후드)', '13~19': '보온 1~2', '>=20': '보온 1'},
-        'avoid': ['포인트색 2개 이상', '상의·하의 같은 색', '후드 상의 + 후드 아우터', '셋 다 같은 색', '츄리닝(type=츄리닝) + 코트·블레이저'],
+        'avoid': ['포인트색 2개 이상', '상의·하의 같은 색', '후드 상의 + 후드 아우터', '셋 다 같은 색', '츄리닝(type=츄리닝) + 코트·블레이저', '무늬 있는 아우터 + 무늬 있는 상의(pattern 이 둘 다 무지가 아님)'],
         'note': '셔츠 + 얇은 아우터로 아침 6도 이하면 경량 조끼(type=조끼)를 받쳐 입기',
         'repeat_window_days': {'top': 7, 'bottom': 3, 'outer': '제한 없음(같은 아우터를 연달아 입어도 됨)'},
         'layering': '낮 최고 12도 이하 출근일에 니트(터틀넥 제외)를 고르면 안에 받쳐 입을 무지 셔츠를 함께 제안한다. '
-                    '니트와 다른 색으로 고르고 체크·스트라이프·플란넬·데님 셔츠는 제외한다. 받친 셔츠도 상의 반복 기간(7일)에 포함한다. '
+                    '니트와 다른 색으로 고르고 pattern 이 무지인 셔츠만 쓴다(플란넬·데님·샴브레이·워크셔츠 제외). 받친 셔츠도 상의 반복 기간(7일)에 포함한다. '
                     '후보가 모자라면 같은 니트를 반복하지 말고 이 조합으로 넓힌다.',
     },
     'summary': summary(items),
@@ -101,7 +104,7 @@ json.dump(doc, open(os.path.join(OUT, 'closet.json'), 'w', encoding='utf-8'), en
 # 보드 페이지: 템플릿 재사용, 사진 경로만 공개용으로
 board = [{'id': i['id'], 'cat': i['category_ko'], 'sub': i['type'], 'color': i['color'], 'warm': i['warmth'],
           'name': i['name'], 'img': 'img/' + i['id'] + '.jpg', 'office': i['office_ok'],
-          'accent': i['accent_color'], 'hood': i['has_hood']} for i in items]
+          'accent': i['accent_color'], 'hood': i['has_hood'], 'pat': i['pattern']} for i in items]
 html = open(os.path.join(SRC, '_보드템플릿.html'), encoding='utf-8').read()
 html = html.replace('/*__ITEMS__*/[]', json.dumps(board, ensure_ascii=False))
 html = html.replace('<h1>내 옷장 보드</h1>', '<h1>내 옷장 보드</h1>\n  <p class="sub">데이터: <a href="closet.json" style="color:inherit">closet.json</a></p>')
